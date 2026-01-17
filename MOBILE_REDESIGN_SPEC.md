@@ -121,14 +121,14 @@ Complete mobile-first redesign of the wedding site. Target device: iPhone standa
 
 ### 6.1 Mobile-First CSS Refactor
 
-- [ ] Audit all components for desktop-first patterns
-- [ ] Flip breakpoint logic: base = mobile, `md:`/`lg:` = enhancements
-- [ ] Target 375px as base width
+- [x] Audit all components for desktop-first patterns
+- [x] Flip breakpoint logic: base = mobile, `md:`/`lg:` = enhancements
+- [x] Target 375px as base width
 
 ### 6.2 Spacing
 
-- [ ] Reduce section vertical padding (compact)
-- [ ] Consistent horizontal padding (16-24px)
+- [x] Reduce section vertical padding (compact)
+- [x] Consistent horizontal padding (16-24px)
 
 ### 6.3 Typography
 

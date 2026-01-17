@@ -20,24 +20,28 @@ export default function Hero() {
       </div>
 
       {/* Bottom half: Text content */}
-      <div className="bg-cream flex flex-1 flex-col items-center justify-center px-4 py-8">
-        <div className="space-y-6 text-center">
+      <div className="bg-cream flex flex-1 flex-col items-center justify-center px-4 py-6">
+        <div className="space-y-4 text-center">
           {/* Tagline */}
-          <p className="text-sage font-sans text-sm tracking-widest uppercase md:text-base">
+          <p className="text-sage font-sans text-xs tracking-widest uppercase sm:text-sm md:text-base">
             Join us in celebrating
           </p>
 
           {/* Couple Names */}
-          <h1 className="text-charcoal font-serif text-4xl md:text-6xl lg:text-7xl">
+          <h1 className="text-charcoal font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl">
             {couple.partner1}
-            <span className="text-terracotta mx-2 md:mx-4">&</span>
+            <span className="text-terracotta mx-2 md:mx-3">&</span>
             {couple.partner2}
           </h1>
 
           {/* Wedding Date */}
           <div className="space-y-1">
-            <p className="text-charcoal/80 font-serif text-xl md:text-2xl">{wedding.displayDate}</p>
-            <p className="text-charcoal/60 font-sans text-base md:text-lg">{wedding.location}</p>
+            <p className="text-charcoal/80 font-serif text-lg sm:text-xl md:text-2xl">
+              {wedding.displayDate}
+            </p>
+            <p className="text-charcoal/60 font-sans text-sm sm:text-base md:text-lg">
+              {wedding.location}
+            </p>
           </div>
         </div>
       </div>

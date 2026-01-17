@@ -68,8 +68,10 @@ export default function Location() {
         <div className="space-y-6">
           {/* Venue Info */}
           <div className="text-center">
-            <h3 className="text-charcoal mb-2 font-serif text-2xl">{venue.name}</h3>
-            <p className="text-charcoal/70 font-sans">{venue.address}</p>
+            <h3 className="text-charcoal mb-2 font-serif text-xl sm:text-2xl md:text-3xl">
+              {venue.name}
+            </h3>
+            <p className="text-charcoal/70 font-sans text-sm sm:text-base">{venue.address}</p>
           </div>
 
           {/* Map */}
@@ -90,13 +92,13 @@ export default function Location() {
           <div className="flex flex-col gap-3">
             <button
               onClick={handleAddToCalendar}
-              className="bg-terracotta hover:bg-deep-terracotta text-cream min-h-[44px] w-full rounded-full px-6 py-3 font-medium transition-colors"
+              className="bg-terracotta hover:bg-deep-terracotta text-cream min-h-[44px] w-full rounded-full px-4 py-2.5 text-sm font-medium transition-colors sm:px-6 sm:py-3 sm:text-base"
             >
               Add to Calendar
             </button>
             <button
               onClick={() => handleGetDirections(venue.address)}
-              className="bg-terracotta hover:bg-deep-terracotta text-cream min-h-[44px] w-full rounded-full px-6 py-3 font-medium transition-colors"
+              className="bg-terracotta hover:bg-deep-terracotta text-cream min-h-[44px] w-full rounded-full px-4 py-2.5 text-sm font-medium transition-colors sm:px-6 sm:py-3 sm:text-base"
             >
               Get Directions
             </button>

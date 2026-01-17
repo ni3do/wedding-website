@@ -13,22 +13,22 @@ export default function EventTimeline() {
         <div className="mx-auto max-w-md">
           <div className="space-y-4">
             {timeline.map((event, index) => (
-              <div key={index} className="relative pl-8">
+              <div key={index} className="relative pl-6 sm:pl-8">
                 {/* Timeline line */}
                 {index !== timeline.length - 1 && (
-                  <div className="bg-terracotta/30 absolute top-5 bottom-0 left-[7px] w-0.5"></div>
+                  <div className="bg-terracotta/30 absolute top-5 bottom-0 left-[5px] w-0.5 sm:left-[7px]"></div>
                 )}
 
                 {/* Timeline dot */}
-                <div className="bg-terracotta border-cream absolute top-1.5 left-0 h-4 w-4 rounded-full border-2"></div>
+                <div className="bg-terracotta border-cream absolute top-1.5 left-0 h-3 w-3 rounded-full border-2 sm:h-4 sm:w-4"></div>
 
                 {/* Time and title inline */}
-                <div className="flex items-baseline gap-3">
-                  <span className="text-terracotta font-sans text-base font-medium">
+                <div className="flex items-baseline gap-2 sm:gap-3">
+                  <span className="text-terracotta font-sans text-sm font-medium sm:text-base">
                     {event.time}
                   </span>
                   <span className="text-charcoal/40">—</span>
-                  <h3 className="text-charcoal font-serif text-lg">{event.title}</h3>
+                  <h3 className="text-charcoal font-serif text-base sm:text-lg">{event.title}</h3>
                 </div>
               </div>
             ))}
