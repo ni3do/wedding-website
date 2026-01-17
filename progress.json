@@ -116,7 +116,7 @@
     "task": "6.3 Typography",
     "status": "completed",
     "date": "2026-01-17",
-    "commit": "",
+    "commit": "32e90a6",
     "changes": [
       "Verified Playfair Display (serif) + Montserrat (sans) fonts properly configured",
       "Confirmed readable sizes at 375px: hero names (text-3xl/30px), section titles (text-2xl/24px), body text (text-sm to text-base/14-16px)",
