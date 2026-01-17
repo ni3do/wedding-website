@@ -100,20 +100,20 @@ Complete mobile-first redesign of the wedding site. Target device: iPhone standa
 
 ### 5.1 Reduce Photo Count
 
-- [ ] Select 3-4 best photos from current 6
-- [ ] Update gallery array in component or config
+- [x] Select 3-4 best photos from current 6
+- [x] Update gallery array in component or config
 
 ### 5.2 Photo Display
 
-- [ ] Full-width photos (edge-to-edge)
-- [ ] Square aspect ratio (1:1 crop)
-- [ ] Stacked vertically with spacing
-- [ ] No tap interaction (remove any hover effects)
+- [x] Full-width photos (edge-to-edge)
+- [x] Square aspect ratio (1:1 crop)
+- [x] Stacked vertically with spacing
+- [x] No tap interaction (remove any hover effects)
 
 ### 5.3 Gallery as Page End
 
-- [ ] Remove any "back to top" or footer elements
-- [ ] Gallery is the final section
+- [x] Remove any "back to top" or footer elements
+- [x] Gallery is the final section
 
 ---
 
