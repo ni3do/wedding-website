@@ -177,5 +177,20 @@
       "Verified ScrollAnimationWrapper.tsx and CountdownTimer.tsx already deleted in prior tasks",
       "Verified Prisma and Zod packages already removed in task 1.1"
     ]
+  },
+  {
+    "task": "7.4 Testing",
+    "status": "completed",
+    "date": "2026-01-17",
+    "commit": "pending",
+    "changes": [
+      "Verified all images load correctly (public/photos/ contains wedding.jpg, wedding-quirky.jpg, korsika.jpg, lipari.jpg)",
+      "Verified Hero and PhotoGallery components reference correct image paths",
+      "Verified Add to Calendar button generates valid ICS file with correct event data",
+      "Verified Get Directions button opens Google Maps with venue address",
+      "Ran full validation suite (typecheck, lint, format:check, docker:build) - all passed",
+      "Cleaned up docker-compose.yml (removed deprecated version field)",
+      "Removed old gallery images from public/images/gallery/"
+    ]
   }
 ]

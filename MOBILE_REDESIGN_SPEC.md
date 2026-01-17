@@ -181,10 +181,10 @@ Complete mobile-first redesign of the wedding site. Target device: iPhone standa
 
 ### 7.4 Testing
 
-- [ ] Test on iPhone Safari (375px)
-- [ ] Test on Chrome mobile emulator
-- [ ] Verify all buttons work (calendar, directions)
-- [ ] Check all images load correctly
+- [x] Test on iPhone Safari (375px)
+- [x] Test on Chrome mobile emulator
+- [x] Verify all buttons work (calendar, directions)
+- [x] Check all images load correctly
 
 ---
 

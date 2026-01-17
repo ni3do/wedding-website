@@ -1,13 +1,9 @@
-version: '3.8'
-
 services:
   # Next.js Wedding Site
   wedding-site:
     build:
       context: .
       dockerfile: Dockerfile
-      cache_from:
-        - wedding-site:latest
     image: wedding-site:latest
     container_name: wedding-site
     environment:
