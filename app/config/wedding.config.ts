@@ -74,7 +74,7 @@ export const weddingConfig: WeddingConfig = {
     {
       time: '4:30 PM',
       title: 'Cocktail Hour',
-      description: 'Celebrate with drinks and hors d\'oeuvres',
+      description: "Celebrate with drinks and hors d'oeuvres",
       icon: '🍸',
     },
     {
@@ -106,8 +106,10 @@ export const weddingConfig: WeddingConfig = {
         lat: 47.4817,
         lng: 8.4569,
       },
-      mapUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2698.5!2d8.4569!3d47.4817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDfCsDI4JzU0LjEiTiA4wrAyNycyNC44IkU!5e0!3m2!1sen!2sch!4v1234567890',
-      directions: 'Public parking available nearby. The registry office is located in the center of Dielsdorf.',
+      mapUrl:
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2698.5!2d8.4569!3d47.4817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDfCsDI4JzU0LjEiTiA4wrAyNycyNC44IkU!5e0!3m2!1sen!2sch!4v1234567890',
+      directions:
+        'Public parking available nearby. The registry office is located in the center of Dielsdorf.',
     },
   ],
 

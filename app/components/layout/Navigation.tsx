@@ -33,29 +33,27 @@ export default function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-cream/95 backdrop-blur-sm shadow-md py-4'
-          : 'bg-transparent py-6'
+      className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
+        isScrolled ? 'bg-cream/95 py-4 shadow-md backdrop-blur-sm' : 'bg-transparent py-6'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
+      <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-24">
         <div className="flex items-center justify-between">
           <a
             href="#hero"
             onClick={(e) => scrollToSection(e, '#hero')}
-            className="text-xl md:text-2xl font-serif text-charcoal hover:text-terracotta transition-colors"
+            className="text-charcoal hover:text-terracotta font-serif text-xl transition-colors md:text-2xl"
           >
             {weddingConfig.couple.partner1} & {weddingConfig.couple.partner2}
           </a>
 
-          <div className="hidden md:flex gap-8">
+          <div className="hidden gap-8 md:flex">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={(e) => scrollToSection(e, link.href)}
-                className="text-sm uppercase tracking-wider font-sans text-charcoal hover:text-terracotta transition-colors"
+                className="text-charcoal hover:text-terracotta font-sans text-sm tracking-wider uppercase transition-colors"
               >
                 {link.label}
               </a>
@@ -67,7 +65,7 @@ export default function Navigation() {
             <a
               href="#rsvp"
               onClick={(e) => scrollToSection(e, '#rsvp')}
-              className="text-sm uppercase tracking-wider font-sans text-terracotta"
+              className="text-terracotta font-sans text-sm tracking-wider uppercase"
             >
               RSVP
             </a>

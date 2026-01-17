@@ -11,40 +11,33 @@ export default function Location() {
   const { venues } = weddingConfig;
 
   return (
-    <section className="py-16 md:py-24 bg-terracotta/10" id="location">
+    <section className="bg-terracotta/10 py-16 md:py-24" id="location">
       <Container>
-        <SectionTitle
-          title="Location & Directions"
-          subtitle="How to find us on our special day"
-        />
+        <SectionTitle title="Location & Directions" subtitle="How to find us on our special day" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {venues.map((venue, index) => (
             <ScrollAnimationWrapper key={index} delay={index * 200}>
-              <Card className="h-full flex flex-col">
+              <Card className="flex h-full flex-col">
                 <div className="flex-1">
                   <div className="mb-4">
-                    <span className="inline-block px-3 py-1 bg-terracotta/20 text-terracotta text-sm font-sans uppercase tracking-wider rounded-full mb-3">
+                    <span className="bg-terracotta/20 text-terracotta mb-3 inline-block rounded-full px-3 py-1 font-sans text-sm tracking-wider uppercase">
                       {venue.type === 'ceremony'
                         ? 'Ceremony'
                         : venue.type === 'reception'
-                        ? 'Reception'
-                        : 'Ceremony & Reception'}
+                          ? 'Reception'
+                          : 'Ceremony & Reception'}
                     </span>
-                    <h3 className="text-3xl font-serif text-charcoal mb-2">
-                      {venue.name}
-                    </h3>
+                    <h3 className="text-charcoal mb-2 font-serif text-3xl">{venue.name}</h3>
                     <p className="text-charcoal/70 font-sans">{venue.address}</p>
                   </div>
 
                   {venue.directions && (
-                    <p className="text-sm text-charcoal/60 font-sans mb-4">
-                      {venue.directions}
-                    </p>
+                    <p className="text-charcoal/60 mb-4 font-sans text-sm">{venue.directions}</p>
                   )}
 
                   {/* Map */}
-                  <div className="relative w-full h-64 rounded-lg overflow-hidden mb-4">
+                  <div className="relative mb-4 h-64 w-full overflow-hidden rounded-lg">
                     <iframe
                       src={venue.mapUrl}
                       width="100%"

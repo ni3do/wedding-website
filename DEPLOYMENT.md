@@ -100,6 +100,7 @@ docker-compose logs -f wedding-site
 ```
 
 This starts three services:
+
 - **wedding-site**: Next.js app on `http://localhost:3000`
 - **postgres**: PostgreSQL database on port 5432
 - **postgres-admin**: pgAdmin on `http://localhost:5050`
@@ -121,6 +122,7 @@ docker-compose exec wedding-site npm run db:push
 ### 4. Configure pgAdmin Connection
 
 In pgAdmin, add a new server:
+
 - **Name**: Wedding DB
 - **Host**: `postgres` (container name)
 - **Port**: 5432
@@ -167,6 +169,7 @@ docker-compose down -v
    - Port: 5432 (internal)
 
 3. **Save Database Credentials**:
+
    ```
    Host: wedding-postgres (internal service name)
    Port: 5432
@@ -226,6 +229,7 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.com
 Once the application is deployed, run migrations:
 
 **Option 1: Via Dokploy Shell**
+
 1. Open application in Dokploy
 2. Click **Shell** or **Terminal**
 3. Run:
@@ -234,6 +238,7 @@ Once the application is deployed, run migrations:
    ```
 
 **Option 2: Via Dokploy CLI** (if installed)
+
 ```bash
 dokploy exec wedding-site npm run db:push
 ```
@@ -251,6 +256,7 @@ dokploy exec wedding-site npm run db:push
 ### View RSVPs
 
 **Option 1: Prisma Studio** (Deploy as separate service or run locally)
+
 ```bash
 # Run locally connected to production DB
 DATABASE_URL="postgresql://..." npx prisma studio
@@ -259,6 +265,7 @@ DATABASE_URL="postgresql://..." npx prisma studio
 **Option 2: pgAdmin** (Deploy alongside your app)
 
 Add pgAdmin service to Dokploy:
+
 - Image: `dpage/pgadmin4:latest`
 - Port: 80 → 5050
 - Environment:
@@ -266,6 +273,7 @@ Add pgAdmin service to Dokploy:
   - `PGADMIN_DEFAULT_PASSWORD=[secure-password]`
 
 **Option 3: SQL Query via Dokploy Shell**
+
 ```bash
 # Connect to database container
 psql -U wedding_user -d wedding_db
@@ -282,12 +290,14 @@ GROUP BY attendance;
 ### Export RSVPs
 
 **Export to CSV:**
+
 ```bash
 # Via Dokploy shell in postgres container
 psql -U wedding_user -d wedding_db -c "\COPY (SELECT * FROM \"Rsvp\" ORDER BY \"createdAt\" DESC) TO STDOUT CSV HEADER" > rsvps.csv
 ```
 
 **Export to JSON:**
+
 ```bash
 # Via API endpoint
 curl https://your-domain.com/api/rsvp > rsvps.json
@@ -296,6 +306,7 @@ curl https://your-domain.com/api/rsvp > rsvps.json
 ### Backup Database
 
 **Manual Backup:**
+
 ```bash
 # Create backup
 pg_dump -h wedding-postgres -U wedding_user wedding_db > backup-$(date +%Y%m%d).sql
@@ -307,6 +318,7 @@ psql -h wedding-postgres -U wedding_user wedding_db < backup-20250101.sql
 **Automated Backups:**
 
 Configure in Dokploy or set up a cron job:
+
 ```bash
 0 2 * * * pg_dump -h wedding-postgres -U wedding_user wedding_db | gzip > /backups/wedding-$(date +\%Y\%m\%d).sql.gz
 ```
@@ -329,6 +341,7 @@ Configure in Dokploy or set up a cron job:
 Add these records with your domain registrar:
 
 **A Record:**
+
 ```
 Type: A
 Name: @
@@ -337,6 +350,7 @@ TTL: 3600
 ```
 
 **CNAME Record (optional, for www):**
+
 ```
 Type: CNAME
 Name: www
@@ -355,6 +369,7 @@ TTL: 3600
 Dokploy will automatically provision an SSL certificate via Let's Encrypt once DNS is configured.
 
 Verify HTTPS:
+
 ```bash
 curl -I https://wedding.siwachter.com
 ```
@@ -368,6 +383,7 @@ curl -I https://wedding.siwachter.com
 **Problem**: Docker build fails during deployment
 
 **Solutions**:
+
 1. Check build logs in Dokploy for specific errors
 2. Verify Dockerfile syntax
 3. Ensure all dependencies in package.json
@@ -378,6 +394,7 @@ curl -I https://wedding.siwachter.com
 **Problem**: Application can't connect to database
 
 **Solutions**:
+
 1. Verify `DATABASE_URL` environment variable is correct
 2. Check database service is running in Dokploy
 3. Ensure database and app are on the same network
@@ -391,6 +408,7 @@ curl -I https://wedding.siwachter.com
 **Problem**: Form submits but data doesn't save
 
 **Solutions**:
+
 1. Check application logs for errors
 2. Verify database migrations ran: `npm run db:push`
 3. Check database permissions
@@ -406,6 +424,7 @@ curl -I https://wedding.siwachter.com
 **Problem**: Application container continuously restarts
 
 **Solutions**:
+
 1. Check health check configuration
 2. Increase `start_period` in health check
 3. View container logs: `docker logs [container-id]`
@@ -417,6 +436,7 @@ curl -I https://wedding.siwachter.com
 **Problem**: Docker image size is excessive
 
 **Solutions**:
+
 1. Verify `.dockerignore` is working
 2. Check that multi-stage build is used
 3. Ensure standalone output mode enabled in next.config.ts
@@ -427,6 +447,7 @@ curl -I https://wedding.siwachter.com
 **Problem**: HTTPS not working or certificate errors
 
 **Solutions**:
+
 1. Verify DNS records point to correct IP
 2. Wait for DNS propagation (up to 48 hours)
 3. Check Dokploy logs for Let's Encrypt errors
@@ -440,6 +461,7 @@ curl -I https://wedding.siwachter.com
 ### Update Application
 
 **Push updates to repository:**
+
 ```bash
 git add .
 git commit -m "Update wedding website"
@@ -447,6 +469,7 @@ git push origin main
 ```
 
 **Redeploy in Dokploy:**
+
 1. Navigate to application
 2. Click **Redeploy** or configure auto-deploy webhook
 3. Monitor build logs
@@ -455,11 +478,13 @@ git push origin main
 ### Monitor Application
 
 **Check application status:**
+
 - Dokploy dashboard shows service health
 - Monitor resource usage (CPU, memory, disk)
 - Set up alerts for downtime
 
 **View logs:**
+
 ```bash
 # Via Dokploy UI
 - Navigate to application
@@ -480,6 +505,7 @@ If traffic increases:
 ### Security Updates
 
 **Regular maintenance:**
+
 1. Update dependencies: `npm update`
 2. Check for vulnerabilities: `npm audit`
 3. Update base Docker images
@@ -489,6 +515,7 @@ If traffic increases:
 ### Post-Wedding
 
 **After the wedding:**
+
 1. Export all RSVPs for records
 2. Backup database
 3. Consider archiving the website
@@ -507,6 +534,7 @@ If traffic increases:
 ## Support
 
 For issues or questions:
+
 1. Check logs in Dokploy dashboard
 2. Review troubleshooting section above
 3. Test locally with docker-compose

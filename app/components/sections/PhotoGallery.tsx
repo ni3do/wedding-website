@@ -14,22 +14,19 @@ const galleryImages = [
 
 export default function PhotoGallery() {
   return (
-    <section className="py-16 md:py-24 bg-white" id="gallery">
+    <section className="bg-white py-16 md:py-24" id="gallery">
       <Container>
-        <SectionTitle
-          title="Our Journey"
-          subtitle="A glimpse of our love story"
-        />
+        <SectionTitle title="Our Journey" subtitle="A glimpse of our love story" />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {galleryImages.map((image, index) => (
             <ScrollAnimationWrapper key={index} delay={index * 100}>
-              <div className="relative aspect-square overflow-hidden rounded-lg bg-dark-cream group">
+              <div className="bg-dark-cream group relative aspect-square overflow-hidden rounded-lg">
                 <Image
                   src={image.src}
                   alt={image.alt}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
               </div>

@@ -32,13 +32,14 @@ export default function ScrollAnimationWrapper({
       }
     );
 
-    if (ref.current) {
-      observer.observe(ref.current);
+    const element = ref.current;
+    if (element) {
+      observer.observe(element);
     }
 
     return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current);
+      if (element) {
+        observer.unobserve(element);
       }
     };
   }, [delay]);
@@ -48,7 +49,7 @@ export default function ScrollAnimationWrapper({
       ref={ref}
       className={cn(
         'transition-all duration-700',
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8',
+        isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0',
         className
       )}
     >

@@ -19,8 +19,8 @@ Complete mobile-first redesign of the wedding site. Target device: iPhone standa
 
 ### 1.2 Remove Countdown Timer
 
-- [ ] Delete `app/components/ui/CountdownTimer.tsx`
-- [ ] Remove countdown from Hero section
+- [x] Delete `app/components/ui/CountdownTimer.tsx`
+- [x] Remove countdown from Hero section
 
 ### 1.3 Remove Desktop Navigation
 

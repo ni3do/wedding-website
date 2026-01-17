@@ -89,11 +89,11 @@ Colors are defined in `/app/globals.css`:
 
 ```css
 :root {
-  --cream: #FBF7F4;
-  --terracotta: #C17767;
-  --sage: #8B9A7F;
-  --gold: #D4AF37;
-  --charcoal: #2C2C2C;
+  --cream: #fbf7f4;
+  --terracotta: #c17767;
+  --sage: #8b9a7f;
+  --gold: #d4af37;
+  --charcoal: #2c2c2c;
 }
 ```
 
@@ -103,8 +103,8 @@ Edit `/app/layout.tsx` to change the page title and description:
 
 ```typescript
 export const metadata: Metadata = {
-  title: "Your Names - Wedding Date",
-  description: "Your wedding description",
+  title: 'Your Names - Wedding Date',
+  description: 'Your wedding description',
 };
 ```
 
@@ -127,6 +127,7 @@ npm run lint
 ## 📱 Responsive Design
 
 The website is optimized for:
+
 - 📱 Mobile (320px+)
 - 📱 Tablet (768px+)
 - 💻 Desktop (1024px+)

@@ -14,13 +14,7 @@ export default function Card({ children, className, background = 'white' }: Card
   };
 
   return (
-    <div
-      className={cn(
-        'rounded-2xl shadow-lg p-6 md:p-8',
-        backgrounds[background],
-        className
-      )}
-    >
+    <div className={cn('rounded-2xl p-6 shadow-lg md:p-8', backgrounds[background], className)}>
       {children}
     </div>
   );
