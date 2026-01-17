@@ -144,7 +144,7 @@ Complete mobile-first redesign of the wedding site. Target device: iPhone standa
 
 ### 6.5 Colors
 
-- [ ] Keep current palette:
+- [x] Keep current palette:
   - Cream: `#FBF7F4`
   - Dark cream: `#F5EDE5`
   - Terracotta: `#C17767`

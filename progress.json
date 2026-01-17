@@ -134,5 +134,21 @@
       "Removed animate-fade-in-up and animate-float CSS classes from globals.css",
       "Removed fadeInUp and float keyframes from globals.css"
     ]
+  },
+  {
+    "task": "6.5 Colors",
+    "status": "completed",
+    "date": "2026-01-17",
+    "commit": "a576549",
+    "changes": [
+      "Verified color palette in globals.css matches spec exactly",
+      "Confirmed Cream (#FBF7F4) as bg-cream used in Hero and buttons",
+      "Confirmed Dark cream (#F5EDE5) available as bg-dark-cream",
+      "Confirmed Terracotta (#C17767) used for buttons and accents",
+      "Confirmed Deep terracotta (#A85F4F) used for button hover states",
+      "Confirmed Sage (#8B9A7F) used for tagline text",
+      "Confirmed Charcoal (#2C2C2C) used for all body text",
+      "Confirmed Gold (#D4AF37) used for section title dividers"
+    ]
   }
 ]
