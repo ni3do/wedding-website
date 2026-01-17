@@ -1,3 +1,5 @@
+# syntax=docker/dockerfile:1
+
 # ============================================
 # Stage 1: Base Image
 # ============================================
@@ -16,11 +18,10 @@ FROM base AS deps
 # Copy package files
 COPY package.json package-lock.json ./
 
-# Copy Prisma schema (needed for postinstall script)
-COPY prisma ./prisma
-
-# Install dependencies (use ci for reproducible builds)
-RUN npm ci
+# Install dependencies with BuildKit cache mount for npm
+# This persists the npm cache between builds for faster installs
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci
 
 # ============================================
 # Stage 3: Builder
@@ -38,12 +39,10 @@ COPY . .
 # Disable Next.js telemetry during build
 ENV NEXT_TELEMETRY_DISABLED=1
 
-# Generate Prisma Client
-RUN npx prisma generate
-
-# Build the application
-# Next.js will create standalone output as configured in next.config.ts
-RUN npm run build
+# Build with Next.js cache mount
+# The cache mount preserves .next/cache between builds for faster incremental builds
+RUN --mount=type=cache,target=/app/.next/cache \
+    npm run build
 
 # ============================================
 # Stage 4: Runner (Production)
@@ -52,39 +51,24 @@ FROM node:20-alpine AS runner
 
 WORKDIR /app
 
-# Install OpenSSL for Prisma
-RUN apk add --no-cache openssl
-
 # Set production environment
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
-# Create non-root user for security
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
+# Install OpenSSL and create non-root user in a single layer
+RUN apk add --no-cache openssl && \
+    addgroup --system --gid 1001 nodejs && \
+    adduser --system --uid 1001 nextjs
 
 # Copy public folder from builder
-COPY --from=builder /app/public ./public
+COPY --from=builder --link /app/public ./public
 
 # Copy standalone output from builder
 # This includes all necessary dependencies in a minimal bundle
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-
-# Copy Prisma schema, migrations, and generated client
-COPY --from=builder --chown=nextjs:nodejs /app/node_modules/.prisma ./node_modules/.prisma
-COPY --from=builder --chown=nextjs:nodejs /app/node_modules/@prisma ./node_modules/@prisma
-COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
-
-# Install Prisma CLI for running migrations
-# We need the CLI available to run 'prisma migrate deploy'
-RUN npm install -g prisma@6.1.0
-
-# Copy entrypoint script for automatic migrations
-COPY --chown=nextjs:nodejs docker-entrypoint.sh ./docker-entrypoint.sh
-RUN chmod +x ./docker-entrypoint.sh
 
 # Switch to non-root user
 USER nextjs
@@ -96,5 +80,5 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
   CMD node -e "require('http').get('http://localhost:3000', (res) => { process.exit(res.statusCode === 200 ? 0 : 1); })"
 
-# Start the application with automatic migrations
-CMD ["./docker-entrypoint.sh"]
+# Start the application
+CMD ["node", "server.js"]
