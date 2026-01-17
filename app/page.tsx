@@ -21,13 +21,6 @@ export default function Home() {
       <section id="gallery">
         <PhotoGallery />
       </section>
-
-      {/* Footer */}
-      <footer className="bg-charcoal text-cream py-8">
-        <div className="mx-auto max-w-7xl px-6 text-center md:px-12 lg:px-24">
-          <p className="font-sans text-sm">Made with love for our special day</p>
-        </div>
-      </footer>
     </main>
   );
 }

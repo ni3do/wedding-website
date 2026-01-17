@@ -29,7 +29,7 @@ Complete mobile-first redesign of the wedding site. Target device: iPhone standa
 
 ### 1.4 Remove Footer
 
-- [ ] Remove footer section from `app/page.tsx`
+- [x] Remove footer section from `app/page.tsx`
 
 ---
 
