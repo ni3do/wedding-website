@@ -43,5 +43,19 @@
     "date": "2026-01-17",
     "commit": "d66c27b",
     "changes": ["Removed footer section from app/page.tsx"]
+  },
+  {
+    "task": "2.1-2.3 Hero Section Redesign",
+    "status": "completed",
+    "date": "2026-01-17",
+    "commit": "cdb4d55",
+    "changes": [
+      "Restructured Hero.tsx with split layout (photo top, text bottom)",
+      "Added full-width couple photo using Next.js Image component",
+      "Implemented mobile-optimized typography (4xl base, scales up for larger screens)",
+      "Removed scroll indicator animation",
+      "Removed decorative floating elements",
+      "Compact vertical spacing for mobile viewing"
+    ]
   }
 ]
