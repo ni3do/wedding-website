@@ -37,22 +37,22 @@ Complete mobile-first redesign of the wedding site. Target device: iPhone standa
 
 ### 2.1 Create Split Hero Layout
 
-- [ ] Restructure `Hero.tsx` for split layout
-- [ ] Top half: Full-width couple photo (user will provide path)
-- [ ] Bottom half: Text content area
+- [x] Restructure `Hero.tsx` for split layout
+- [x] Top half: Full-width couple photo (user will provide path)
+- [x] Bottom half: Text content area
 
 ### 2.2 Hero Content
 
-- [ ] Tagline: "Join us in celebrating" (or similar)
-- [ ] Couple names: "Simon & Carmen"
-- [ ] Wedding date
-- [ ] Mobile-optimized typography (scale for 375px)
+- [x] Tagline: "Join us in celebrating" (or similar)
+- [x] Couple names: "Simon & Carmen"
+- [x] Wedding date
+- [x] Mobile-optimized typography (scale for 375px)
 
 ### 2.3 Hero Styling
 
-- [ ] Remove scroll indicator animation
-- [ ] Compact vertical spacing
-- [ ] Ensure photo covers top half cleanly
+- [x] Remove scroll indicator animation
+- [x] Compact vertical spacing
+- [x] Ensure photo covers top half cleanly
 
 ---
 
