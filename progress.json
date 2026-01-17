@@ -1,0 +1,19 @@
+[
+  {
+    "task": "1.1 Remove RSVP System",
+    "status": "completed",
+    "date": "2026-01-17",
+    "commit": "b094fa5",
+    "changes": [
+      "Deleted app/api/rsvp/route.ts",
+      "Deleted app/components/sections/RSVPForm.tsx",
+      "Deleted lib/db.ts",
+      "Deleted prisma/ directory (schema + migrations)",
+      "Removed @prisma/client, prisma, and zod from package.json",
+      "Removed RSVP section from app/page.tsx",
+      "Simplified Dockerfile to remove Prisma commands",
+      "Simplified docker-compose.yml to remove PostgreSQL and pgAdmin",
+      "Deleted docker-entrypoint.sh (no longer needed for migrations)"
+    ]
+  }
+]
