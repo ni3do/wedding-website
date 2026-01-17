@@ -83,5 +83,19 @@
       "Stacked buttons vertically with 44px+ min-height touch targets",
       "Reduced section padding for mobile-first layout (py-12)"
     ]
+  },
+  {
+    "task": "5.1-5.3 Gallery Section Redesign",
+    "status": "completed",
+    "date": "2026-01-17",
+    "commit": "74b2932",
+    "changes": [
+      "Full-width edge-to-edge photos (removed Container wrapper)",
+      "Square aspect ratio (1:1) maintained with aspect-square",
+      "Stacked vertically with gap-4 spacing",
+      "Removed hover effects and ScrollAnimationWrapper",
+      "Kept 4 photos in gallery (within 3-4 spec range)",
+      "Compact section padding (py-12)"
+    ]
   }
 ]
