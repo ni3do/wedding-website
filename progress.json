@@ -182,7 +182,7 @@
     "task": "7.4 Testing",
     "status": "completed",
     "date": "2026-01-17",
-    "commit": "pending",
+    "commit": "c9af3b7",
     "changes": [
       "Verified all images load correctly (public/photos/ contains wedding.jpg, wedding-quirky.jpg, korsika.jpg, lipari.jpg)",
       "Verified Hero and PhotoGallery components reference correct image paths",
