@@ -15,5 +15,16 @@
       "Simplified docker-compose.yml to remove PostgreSQL and pgAdmin",
       "Deleted docker-entrypoint.sh (no longer needed for migrations)"
     ]
+  },
+  {
+    "task": "1.2 Remove Countdown Timer",
+    "status": "completed",
+    "date": "2026-01-17",
+    "commit": "610fa41",
+    "changes": [
+      "Deleted app/components/ui/CountdownTimer.tsx",
+      "Removed CountdownTimer import and usage from Hero.tsx",
+      "Removed unused calculateTimeRemaining function from app/lib/utils.ts"
+    ]
   }
 ]
