@@ -155,8 +155,8 @@ Complete mobile-first redesign of the wedding site. Target device: iPhone standa
 
 ### 6.6 Section Titles
 
-- [ ] Keep gold divider line pattern
-- [ ] Mobile-appropriate font sizes
+- [x] Keep gold divider line pattern
+- [x] Mobile-appropriate font sizes
 
 ---
 
