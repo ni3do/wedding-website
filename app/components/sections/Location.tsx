@@ -3,71 +3,104 @@
 import { weddingConfig } from '@/app/config/wedding.config';
 import Container from '@/app/components/layout/Container';
 import SectionTitle from '@/app/components/layout/SectionTitle';
-import Card from '@/app/components/ui/Card';
-import Button from '@/app/components/ui/Button';
-import ScrollAnimationWrapper from '@/app/components/ui/ScrollAnimationWrapper';
+
+// Generate .ics calendar file content
+function generateICSContent(): string {
+  const { wedding, venues } = weddingConfig;
+  const venue = venues[0];
+
+  // Parse the wedding date
+  const weddingDate = new Date(wedding.date);
+
+  // Format date for ICS (YYYYMMDDTHHmmss)
+  const formatICSDate = (date: Date): string => {
+    return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  };
+
+  // End time is 2 hours after start
+  const endDate = new Date(weddingDate.getTime() + 2 * 60 * 60 * 1000);
+
+  const icsContent = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Wedding Site//Wedding Event//EN',
+    'BEGIN:VEVENT',
+    `DTSTART:${formatICSDate(weddingDate)}`,
+    `DTEND:${formatICSDate(endDate)}`,
+    `SUMMARY:${weddingConfig.couple.partner1} & ${weddingConfig.couple.partner2}'s Wedding`,
+    `LOCATION:${venue.name}, ${venue.address}`,
+    `DESCRIPTION:Join us for our wedding celebration!`,
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ].join('\r\n');
+
+  return icsContent;
+}
+
+function handleAddToCalendar(): void {
+  const icsContent = generateICSContent();
+  const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'wedding.ics';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+
+function handleGetDirections(address: string): void {
+  const query = encodeURIComponent(address);
+  // Use maps.google.com which opens native maps app on mobile
+  window.open(`https://maps.google.com/?q=${query}`, '_blank');
+}
 
 export default function Location() {
-  const { venues } = weddingConfig;
+  const venue = weddingConfig.venues[0];
 
   return (
-    <section className="bg-terracotta/10 py-16 md:py-24" id="location">
+    <section className="bg-terracotta/10 py-12" id="location">
       <Container>
-        <SectionTitle title="Location & Directions" subtitle="How to find us on our special day" />
+        <SectionTitle title="Location" />
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-          {venues.map((venue, index) => (
-            <ScrollAnimationWrapper key={index} delay={index * 200}>
-              <Card className="flex h-full flex-col">
-                <div className="flex-1">
-                  <div className="mb-4">
-                    <span className="bg-terracotta/20 text-terracotta mb-3 inline-block rounded-full px-3 py-1 font-sans text-sm tracking-wider uppercase">
-                      {venue.type === 'ceremony'
-                        ? 'Ceremony'
-                        : venue.type === 'reception'
-                          ? 'Reception'
-                          : 'Ceremony & Reception'}
-                    </span>
-                    <h3 className="text-charcoal mb-2 font-serif text-3xl">{venue.name}</h3>
-                    <p className="text-charcoal/70 font-sans">{venue.address}</p>
-                  </div>
+        <div className="space-y-6">
+          {/* Venue Info */}
+          <div className="text-center">
+            <h3 className="text-charcoal mb-2 font-serif text-2xl">{venue.name}</h3>
+            <p className="text-charcoal/70 font-sans">{venue.address}</p>
+          </div>
 
-                  {venue.directions && (
-                    <p className="text-charcoal/60 mb-4 font-sans text-sm">{venue.directions}</p>
-                  )}
+          {/* Map */}
+          <div className="relative aspect-video w-full overflow-hidden rounded-lg">
+            <iframe
+              src={venue.mapUrl}
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="absolute inset-0"
+            ></iframe>
+          </div>
 
-                  {/* Map */}
-                  <div className="relative mb-4 h-64 w-full overflow-hidden rounded-lg">
-                    <iframe
-                      src={venue.mapUrl}
-                      width="100%"
-                      height="100%"
-                      style={{ border: 0 }}
-                      allowFullScreen
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      className="absolute inset-0"
-                    ></iframe>
-                  </div>
-                </div>
-
-                <Button
-                  variant="primary"
-                  size="md"
-                  onClick={() => {
-                    const query = encodeURIComponent(venue.address);
-                    window.open(
-                      `https://www.google.com/maps/search/?api=1&query=${query}`,
-                      '_blank'
-                    );
-                  }}
-                  className="w-full"
-                >
-                  Get Directions
-                </Button>
-              </Card>
-            </ScrollAnimationWrapper>
-          ))}
+          {/* Action Buttons - Stacked vertically */}
+          <div className="flex flex-col gap-3">
+            <button
+              onClick={handleAddToCalendar}
+              className="bg-terracotta hover:bg-deep-terracotta text-cream min-h-[44px] w-full rounded-full px-6 py-3 font-medium transition-colors"
+            >
+              Add to Calendar
+            </button>
+            <button
+              onClick={() => handleGetDirections(venue.address)}
+              className="bg-terracotta hover:bg-deep-terracotta text-cream min-h-[44px] w-full rounded-full px-6 py-3 font-medium transition-colors"
+            >
+              Get Directions
+            </button>
+          </div>
         </div>
       </Container>
     </section>

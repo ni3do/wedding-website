@@ -75,24 +75,24 @@ Complete mobile-first redesign of the wedding site. Target device: iPhone standa
 
 ### 4.1 Single Venue Layout
 
-- [ ] Simplify to single venue card (remove grid)
-- [ ] Venue name and address
-- [ ] Embedded Google Map (responsive)
+- [x] Simplify to single venue card (remove grid)
+- [x] Venue name and address
+- [x] Embedded Google Map (responsive)
 
 ### 4.2 Action Buttons
 
-- [ ] Add "Add to Calendar" button
+- [x] Add "Add to Calendar" button
   - Generate .ics file or use calendar URL scheme
   - Solid filled style (terracotta)
-- [ ] Add "Get Directions" button
+- [x] Add "Get Directions" button
   - Link to Google Maps with venue coordinates
   - Opens in native maps app on mobile
   - Solid filled style (terracotta)
 
 ### 4.3 Button Placement
 
-- [ ] Stack buttons vertically below map
-- [ ] Full-width buttons for easy tapping (44px+ height)
+- [x] Stack buttons vertically below map
+- [x] Full-width buttons for easy tapping (44px+ height)
 
 ---
 
