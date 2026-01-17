@@ -24,8 +24,8 @@ Complete mobile-first redesign of the wedding site. Target device: iPhone standa
 
 ### 1.3 Remove Desktop Navigation
 
-- [ ] Simplify `Navigation.tsx` - remove nav links entirely
-- [ ] Keep only minimal branding if needed, or remove component
+- [x] Simplify `Navigation.tsx` - remove nav links entirely
+- [x] Keep only minimal branding if needed, or remove component
 
 ### 1.4 Remove Footer
 
