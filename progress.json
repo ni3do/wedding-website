@@ -70,5 +70,18 @@
       "Removed ScrollAnimationWrapper and Card for simpler markup",
       "Inline time and title format with dash separator"
     ]
+  },
+  {
+    "task": "4.1-4.3 Location Section Redesign",
+    "status": "completed",
+    "date": "2026-01-17",
+    "commit": "cc7b94f",
+    "changes": [
+      "Simplified to single venue layout (removed grid, Card, ScrollAnimationWrapper)",
+      "Added 'Add to Calendar' button with .ics file generation",
+      "Added 'Get Directions' button (opens native maps app on mobile)",
+      "Stacked buttons vertically with 44px+ min-height touch targets",
+      "Reduced section padding for mobile-first layout (py-12)"
+    ]
   }
 ]
