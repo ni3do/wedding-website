@@ -138,9 +138,9 @@ Complete mobile-first redesign of the wedding site. Target device: iPhone standa
 
 ### 6.4 Animations
 
-- [ ] Remove scroll-triggered animations (`ScrollAnimationWrapper`)
-- [ ] Keep only simple CSS fades
-- [ ] Remove `animate-fade-in-up` and `animate-float` usage
+- [x] Remove scroll-triggered animations (`ScrollAnimationWrapper`)
+- [x] Keep only simple CSS fades
+- [x] Remove `animate-fade-in-up` and `animate-float` usage
 
 ### 6.5 Colors
 
