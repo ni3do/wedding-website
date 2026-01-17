@@ -4,8 +4,6 @@
 export interface TimelineEvent {
   time: string;
   title: string;
-  description: string;
-  icon?: string;
 }
 
 export interface Venue {
@@ -27,17 +25,13 @@ export interface WeddingConfig {
     fullNames?: string;
   };
   wedding: {
-    date: string; // ISO 8601 format for countdown timer
+    date: string; // ISO 8601 format for calendar integration
     displayDate: string;
     displayTime: string;
     location: string;
   };
   timeline: TimelineEvent[];
   venues: Venue[];
-  rsvp: {
-    deadline: string;
-    email: string;
-  };
   contact: {
     email: string;
     phone?: string;
@@ -59,42 +53,12 @@ export const weddingConfig: WeddingConfig = {
   },
 
   timeline: [
-    {
-      time: '3:30 PM',
-      title: 'Guest Arrival',
-      description: 'Welcome drinks and light refreshments',
-      icon: '🥂',
-    },
-    {
-      time: '4:00 PM',
-      title: 'Ceremony Begins',
-      description: 'Please be seated by 3:55 PM',
-      icon: '💒',
-    },
-    {
-      time: '4:30 PM',
-      title: 'Cocktail Hour',
-      description: "Celebrate with drinks and hors d'oeuvres",
-      icon: '🍸',
-    },
-    {
-      time: '5:30 PM',
-      title: 'Reception Begins',
-      description: 'Dinner, toasts, and dancing',
-      icon: '🎉',
-    },
-    {
-      time: '7:00 PM',
-      title: 'First Dance',
-      description: 'Join us on the dance floor',
-      icon: '💃',
-    },
-    {
-      time: '10:00 PM',
-      title: 'Last Call',
-      description: 'Thank you for celebrating with us',
-      icon: '🌙',
-    },
+    { time: '3:30 PM', title: 'Guest Arrival' },
+    { time: '4:00 PM', title: 'Ceremony Begins' },
+    { time: '4:30 PM', title: 'Cocktail Hour' },
+    { time: '5:30 PM', title: 'Reception Begins' },
+    { time: '7:00 PM', title: 'First Dance' },
+    { time: '10:00 PM', title: 'Last Call' },
   ],
 
   venues: [
@@ -112,11 +76,6 @@ export const weddingConfig: WeddingConfig = {
         'Public parking available nearby. The registry office is located in the center of Dielsdorf.',
     },
   ],
-
-  rsvp: {
-    deadline: 'April 1, 2026',
-    email: 'rsvp@wedding.siwachter.com',
-  },
 
   contact: {
     email: 'hello@wedding.siwachter.com',

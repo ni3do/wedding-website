@@ -164,20 +164,20 @@ Complete mobile-first redesign of the wedding site. Target device: iPhone standa
 
 ### 7.1 Remove Unused Components
 
-- [ ] Delete `ScrollAnimationWrapper.tsx` if no longer used
-- [ ] Delete `CountdownTimer.tsx`
-- [ ] Clean up any orphaned imports
+- [x] Delete `ScrollAnimationWrapper.tsx` if no longer used
+- [x] Delete `CountdownTimer.tsx`
+- [x] Clean up any orphaned imports
 
 ### 7.2 Remove Unused Dependencies
 
-- [ ] Remove Prisma packages
-- [ ] Remove Zod if only used for RSVP
-- [ ] Run `npm prune` or reinstall
+- [x] Remove Prisma packages
+- [x] Remove Zod if only used for RSVP
+- [x] Run `npm prune` or reinstall
 
 ### 7.3 Update Configuration
 
-- [ ] Clean up `wedding.config.ts` (remove RSVP-related config if any)
-- [ ] Update any references to removed sections
+- [x] Clean up `wedding.config.ts` (remove RSVP-related config if any)
+- [x] Update any references to removed sections
 
 ### 7.4 Testing
 
