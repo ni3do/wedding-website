@@ -60,14 +60,14 @@ Complete mobile-first redesign of the wedding site. Target device: iPhone standa
 
 ### 3.1 Simplify Timeline Content
 
-- [ ] Reduce to time + title only (remove descriptions)
-- [ ] Keep vertical line with dot markers pattern
+- [x] Reduce to time + title only (remove descriptions)
+- [x] Keep vertical line with dot markers pattern
 
 ### 3.2 Mobile-Optimize Timeline
 
-- [ ] Adjust left padding for mobile
-- [ ] Ensure touch-friendly spacing
-- [ ] Compact vertical spacing between events
+- [x] Adjust left padding for mobile
+- [x] Ensure touch-friendly spacing
+- [x] Compact vertical spacing between events
 
 ---
 
