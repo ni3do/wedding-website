@@ -132,9 +132,9 @@ Complete mobile-first redesign of the wedding site. Target device: iPhone standa
 
 ### 6.3 Typography
 
-- [ ] Keep Playfair Display + Montserrat
-- [ ] Ensure readable sizes at 375px
-- [ ] Hero names: appropriately sized for mobile
+- [x] Keep Playfair Display + Montserrat
+- [x] Ensure readable sizes at 375px
+- [x] Hero names: appropriately sized for mobile
 
 ### 6.4 Animations
 
