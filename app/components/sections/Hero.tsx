@@ -9,19 +9,19 @@ export default function Hero() {
   return (
     <section className="bg-cream flex min-h-screen flex-col">
       {/* Top half: Full-width couple photo */}
-      <div className="relative h-[50vh] w-full">
+      <div className="relative h-[55vh] w-full sm:h-[50vh]">
         <Image
           src="/photos/wedding.jpg"
           alt={`${couple.partner1} and ${couple.partner2}`}
           fill
           priority
-          className="object-cover"
+          className="object-cover object-top"
         />
       </div>
 
       {/* Bottom half: Text content */}
-      <div className="bg-cream flex flex-1 flex-col items-center justify-center px-4 py-6">
-        <div className="space-y-4 text-center">
+      <div className="bg-cream flex flex-1 flex-col items-center justify-center px-4 py-4 sm:py-6">
+        <div className="space-y-3 text-center sm:space-y-4">
           {/* Tagline */}
           <p className="text-sage font-sans text-xs tracking-widest uppercase sm:text-sm md:text-base">
             Join us in celebrating

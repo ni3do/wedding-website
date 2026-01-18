@@ -8,27 +8,21 @@ export default function EventTimeline() {
   return (
     <section className="bg-white py-12" id="timeline">
       <Container>
-        <SectionTitle title="Our Special Day" />
+        <SectionTitle title="Der Tagesablauf" />
 
-        <div className="mx-auto max-w-md">
-          <div className="space-y-4">
+        <div className="mx-auto max-w-sm">
+          <div className="space-y-6">
             {timeline.map((event, index) => (
-              <div key={index} className="relative pl-6 sm:pl-8">
-                {/* Timeline line */}
-                {index !== timeline.length - 1 && (
-                  <div className="bg-terracotta/30 absolute top-5 bottom-0 left-[5px] w-0.5 sm:left-[7px]"></div>
-                )}
+              <div key={index} className="bg-cream/50 flex items-center gap-4 rounded-xl px-5 py-4">
+                {/* Emoji */}
+                <span className="text-3xl" role="img" aria-hidden="true">
+                  {event.emoji}
+                </span>
 
-                {/* Timeline dot */}
-                <div className="bg-terracotta border-cream absolute top-1.5 left-0 h-3 w-3 rounded-full border-2 sm:h-4 sm:w-4"></div>
-
-                {/* Time and title inline */}
-                <div className="flex items-baseline gap-2 sm:gap-3">
-                  <span className="text-terracotta font-sans text-sm font-medium sm:text-base">
-                    {event.time}
-                  </span>
-                  <span className="text-charcoal/40">—</span>
-                  <h3 className="text-charcoal font-serif text-base sm:text-lg">{event.title}</h3>
+                {/* Content */}
+                <div className="flex-1">
+                  <h3 className="text-charcoal font-serif text-lg">{event.title}</h3>
+                  <p className="text-terracotta font-sans text-sm font-medium">{event.time} Uhr</p>
                 </div>
               </div>
             ))}

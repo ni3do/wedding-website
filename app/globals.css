@@ -2,11 +2,11 @@
 
 @layer base {
   @font-face {
-    font-family: 'Playfair Display';
+    font-family: 'Great Vibes';
     font-style: normal;
-    font-weight: 400 700;
+    font-weight: 400;
     font-display: swap;
-    src: url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap');
+    src: url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
   }
 
   @font-face {
@@ -42,7 +42,7 @@
   --color-charcoal: var(--charcoal);
   --color-gold: var(--gold);
 
-  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-serif: 'Great Vibes', cursive;
   --font-sans: 'Montserrat', -apple-system, sans-serif;
 }
 

@@ -4,6 +4,7 @@
 export interface TimelineEvent {
   time: string;
   title: string;
+  emoji: string;
 }
 
 export interface Venue {
@@ -53,12 +54,9 @@ export const weddingConfig: WeddingConfig = {
   },
 
   timeline: [
-    { time: '3:30 PM', title: 'Guest Arrival' },
-    { time: '4:00 PM', title: 'Ceremony Begins' },
-    { time: '4:30 PM', title: 'Cocktail Hour' },
-    { time: '5:30 PM', title: 'Reception Begins' },
-    { time: '7:00 PM', title: 'First Dance' },
-    { time: '10:00 PM', title: 'Last Call' },
+    { time: '14:00', title: 'Standesamt Zeremonie', emoji: '💍' },
+    { time: '15:00', title: 'Apéro und Kuchen Zuhause', emoji: '🥂' },
+    { time: '18:00', title: 'Abendessen Buffet', emoji: '🍽️' },
   ],
 
   venues: [
