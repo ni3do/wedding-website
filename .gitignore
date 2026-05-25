@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# RSVP submissions (dev only; production uses a Docker volume)
+/data/
+

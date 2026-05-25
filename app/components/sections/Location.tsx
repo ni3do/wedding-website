@@ -1,110 +1,83 @@
-'use client';
-
 import { weddingConfig } from '@/app/config/wedding.config';
-import Container from '@/app/components/layout/Container';
-import SectionTitle from '@/app/components/layout/SectionTitle';
-
-// Generate .ics calendar file content
-function generateICSContent(): string {
-  const { wedding, venues } = weddingConfig;
-  const venue = venues[0];
-
-  // Parse the wedding date
-  const weddingDate = new Date(wedding.date);
-
-  // Format date for ICS (YYYYMMDDTHHmmss)
-  const formatICSDate = (date: Date): string => {
-    return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-  };
-
-  // End time is 2 hours after start
-  const endDate = new Date(weddingDate.getTime() + 2 * 60 * 60 * 1000);
-
-  const icsContent = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Wedding Site//Wedding Event//EN',
-    'BEGIN:VEVENT',
-    `DTSTART:${formatICSDate(weddingDate)}`,
-    `DTEND:${formatICSDate(endDate)}`,
-    `SUMMARY:${weddingConfig.couple.partner1} & ${weddingConfig.couple.partner2}'s Wedding`,
-    `LOCATION:${venue.name}, ${venue.address}`,
-    `DESCRIPTION:Join us for our wedding celebration!`,
-    'END:VEVENT',
-    'END:VCALENDAR',
-  ].join('\r\n');
-
-  return icsContent;
-}
-
-function handleAddToCalendar(): void {
-  const icsContent = generateICSContent();
-  const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'wedding.ics';
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
-}
-
-function handleGetDirections(address: string): void {
-  const query = encodeURIComponent(address);
-  // Use maps.google.com which opens native maps app on mobile
-  window.open(`https://maps.google.com/?q=${query}`, '_blank');
-}
+import { FlowerDivider } from '@/app/components/ui/Floral';
 
 export default function Location() {
-  const venue = weddingConfig.venues[0];
+  const { venue } = weddingConfig;
 
   return (
-    <section className="bg-terracotta/10 py-12" id="location">
-      <Container>
-        <SectionTitle title="Location" />
+    <section id="location" className="bg-cream-warm/60 px-6 py-20 sm:py-28">
+      <div className="mx-auto max-w-md">
+        <div className="text-center">
+          <p className="font-script text-olive-soft text-2xl sm:text-3xl">Der Ort</p>
+          <h2 className="font-display text-olive mt-3 text-3xl tracking-[0.22em] sm:text-4xl">
+            LOCATION
+          </h2>
+          <FlowerDivider className="mt-6" />
+        </div>
 
-        <div className="space-y-6">
-          {/* Venue Info */}
-          <div className="text-center">
-            <h3 className="text-charcoal mb-2 font-serif text-xl sm:text-2xl md:text-3xl">
-              {venue.name}
-            </h3>
-            <p className="text-charcoal/70 font-sans text-sm sm:text-base">{venue.address}</p>
-          </div>
+        <div className="border-line/70 bg-cream-soft mt-10 border px-6 py-8 text-center">
+          <h3 className="font-display text-olive text-xl tracking-[0.22em] sm:text-2xl">
+            {venue.name.toUpperCase()}
+          </h3>
+          <p className="text-olive-soft mt-4 font-serif text-base sm:text-lg">
+            {venue.address}
+            <br />
+            {venue.postal}
+          </p>
 
-          {/* Map */}
-          <div className="relative aspect-video w-full overflow-hidden rounded-lg">
-            <iframe
-              src={venue.mapUrl}
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0"
-            ></iframe>
-          </div>
+          {venue.directions && (
+            <p className="text-olive-soft mt-6 font-serif text-sm leading-relaxed italic sm:text-base">
+              {venue.directions}
+            </p>
+          )}
 
-          {/* Action Buttons - Stacked vertically */}
-          <div className="flex flex-col gap-3">
-            <button
-              onClick={handleAddToCalendar}
-              className="bg-terracotta hover:bg-deep-terracotta text-cream min-h-[44px] w-full rounded-full px-4 py-2.5 text-sm font-medium transition-colors sm:px-6 sm:py-3 sm:text-base"
+          <div className="mt-7 flex flex-col items-stretch gap-2 sm:flex-row sm:justify-center">
+            <a
+              href={venue.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border-olive text-olive hover:bg-olive hover:text-cream inline-flex items-center justify-center gap-2 border px-5 py-2.5 text-xs tracking-[0.22em] uppercase transition-colors"
             >
-              Add to Calendar
-            </button>
-            <button
-              onClick={() => handleGetDirections(venue.address)}
-              className="bg-terracotta hover:bg-deep-terracotta text-cream min-h-[44px] w-full rounded-full px-4 py-2.5 text-sm font-medium transition-colors sm:px-6 sm:py-3 sm:text-base"
-            >
-              Get Directions
-            </button>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+              >
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Google Maps
+            </a>
+            {venue.appleMapsUrl && (
+              <a
+                href={venue.appleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border-olive/50 text-olive-soft hover:border-olive hover:text-olive inline-flex items-center justify-center gap-2 border px-5 py-2.5 text-xs tracking-[0.22em] uppercase transition-colors"
+              >
+                Apple Maps
+              </a>
+            )}
           </div>
         </div>
-      </Container>
+
+        {/* OpenStreetMap embed — no API key required */}
+        <div className="border-line/70 mt-6 aspect-[4/3] w-full overflow-hidden border">
+          <iframe
+            title={`Karte ${venue.name}`}
+            src="https://www.openstreetmap.org/export/embed.html?bbox=8.7236%2C47.2315%2C8.7436%2C47.2395&layer=mapnik&marker=47.2355%2C8.7336"
+            className="h-full w-full"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
+      </div>
     </section>
   );
 }

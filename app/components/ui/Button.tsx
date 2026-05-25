@@ -1,37 +1,16 @@
-import { ButtonHTMLAttributes, ReactNode } from 'react';
-import { cn } from '@/app/lib/utils';
-
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  children: ReactNode;
-  variant?: 'primary' | 'secondary' | 'outline';
-  size?: 'sm' | 'md' | 'lg';
-}
+// Deprecated — buttons are styled with utility classes directly in sections.
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 export default function Button({
   children,
-  variant = 'primary',
-  size = 'md',
-  className,
-  ...props
-}: ButtonProps) {
-  const baseStyles =
-    'font-medium rounded-full transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed';
-
-  const variants = {
-    primary: 'bg-terracotta text-cream hover:bg-deep-terracotta',
-    secondary: 'bg-sage text-white hover:opacity-90',
-    outline:
-      'bg-transparent border-2 border-terracotta text-terracotta hover:bg-terracotta hover:text-cream',
-  };
-
-  const sizes = {
-    sm: 'px-4 py-2 text-sm',
-    md: 'px-6 py-3 text-base',
-    lg: 'px-8 py-4 text-lg',
-  };
-
+  className = '',
+  ...rest
+}: ButtonHTMLAttributes<HTMLButtonElement> & { children: ReactNode }) {
   return (
-    <button className={cn(baseStyles, variants[variant], sizes[size], className)} {...props}>
+    <button
+      {...rest}
+      className={`bg-olive text-cream hover:bg-olive-soft px-5 py-3 text-xs tracking-[0.22em] uppercase ${className}`}
+    >
       {children}
     </button>
   );

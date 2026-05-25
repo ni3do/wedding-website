@@ -11,8 +11,15 @@ services:
       - PORT=3000
       - HOSTNAME=0.0.0.0
       - NEXT_TELEMETRY_DISABLED=1
+      # Where RSVP submissions are persisted (JSON file)
+      - RSVP_DATA_DIR=/data
+      # Set this to a long random string to enable GET /api/rsvp (admin export)
+      # - RSVP_ADMIN_TOKEN=changeme
     ports:
       - '3000:3000'
+    volumes:
+      # RSVP submissions are written to /data/rsvps.json — persist across deploys
+      - rsvp-data:/data
     restart: unless-stopped
     healthcheck:
       test:
@@ -39,3 +46,6 @@ services:
       options:
         max-size: '10m'
         max-file: '3'
+
+volumes:
+  rsvp-data:

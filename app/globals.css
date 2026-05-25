@@ -1,56 +1,70 @@
 @import 'tailwindcss';
 
-@layer base {
-  @font-face {
-    font-family: 'Great Vibes';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
-  }
-
-  @font-face {
-    font-family: 'Montserrat';
-    font-style: normal;
-    font-weight: 300 600;
-    font-display: swap;
-    src: url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap');
-  }
-}
+/*
+  Palette pulled from the Save the Date invitation:
+  - Cream / parchment background
+  - Olive-loden text (the dark serif lettering)
+  - Dusty rose, cornflower, lavender, peach, sage accents (the wildflowers)
+*/
 
 :root {
-  --cream: #fbf7f4;
-  --dark-cream: #f5ede5;
-  --terracotta: #c17767;
-  --deep-terracotta: #a85f4f;
-  --sage: #8b9a7f;
-  --charcoal: #2c2c2c;
-  --gold: #d4af37;
+  --cream: #f3ece1;
+  --cream-soft: #f7f1e7;
+  --cream-warm: #ede4d3;
+  --olive: #4d5236;
+  --olive-soft: #6b6e4d;
+  --olive-muted: #8a8c6f;
+
+  --rose: #d99aa1;
+  --rose-deep: #b56e76;
+  --cornflower: #6f86b3;
+  --lavender: #a39bc1;
+  --peach: #e8a978;
+  --sage: #98a585;
+
+  --line: #c9bda8;
+  --ink: #3a3d28;
 
   --background: var(--cream);
-  --foreground: var(--charcoal);
+  --foreground: var(--olive);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-cream: var(--cream);
-  --color-dark-cream: var(--dark-cream);
-  --color-terracotta: var(--terracotta);
-  --color-deep-terracotta: var(--deep-terracotta);
+  --color-cream-soft: var(--cream-soft);
+  --color-cream-warm: var(--cream-warm);
+  --color-olive: var(--olive);
+  --color-olive-soft: var(--olive-soft);
+  --color-olive-muted: var(--olive-muted);
+  --color-rose: var(--rose);
+  --color-rose-deep: var(--rose-deep);
+  --color-cornflower: var(--cornflower);
+  --color-lavender: var(--lavender);
+  --color-peach: var(--peach);
   --color-sage: var(--sage);
-  --color-charcoal: var(--charcoal);
-  --color-gold: var(--gold);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
 
-  --font-serif: 'Great Vibes', cursive;
-  --font-sans: 'Montserrat', -apple-system, sans-serif;
+  --font-display: var(--font-cormorant-sc), 'Cormorant Garamond', 'Cormorant SC', serif;
+  --font-serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --font-script: var(--font-allura), 'Allura', 'Pinyon Script', cursive;
+  --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 17.5px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
-  scroll-behavior: smooth;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
@@ -59,5 +73,76 @@ h3,
 h4,
 h5,
 h6 {
+  font-family: var(--font-display);
+  letter-spacing: 0.18em;
+  font-weight: 400;
+  color: var(--olive);
+}
+
+/* Utility: the small dashed/lined dividers seen on the invitation */
+.divider-line {
+  display: inline-block;
+  height: 1px;
+  width: 2.5rem;
+  background: var(--olive-soft);
+  vertical-align: middle;
+}
+
+/* Subtle paper texture overlay — very faint warm grain */
+.paper {
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(217, 154, 161, 0.04) 0, transparent 35%),
+    radial-gradient(circle at 80% 70%, rgba(111, 134, 179, 0.04) 0, transparent 35%);
+}
+
+/* Form inputs — soft, on-cream, olive ink */
+.field {
+  width: 100%;
+  background: var(--cream-soft);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 0.75rem 0.9rem;
   font-family: var(--font-serif);
+  font-size: 1rem;
+  border-radius: 2px;
+  transition:
+    border-color 150ms,
+    background 150ms;
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--olive);
+  background: var(--cream-warm);
+}
+
+.field::placeholder {
+  color: var(--olive-muted);
+  font-style: italic;
+}
+
+/* Gentle fade-in on first render */
+@keyframes bloom {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bloom {
+  animation: bloom 900ms ease-out both;
+}
+
+/* Respect motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .bloom,
+  html {
+    animation: none !important;
+    scroll-behavior: auto;
+  }
 }

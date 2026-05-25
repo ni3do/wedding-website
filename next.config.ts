@@ -1,6 +1,13 @@
 import type { NextConfig } from 'next';
+import path from 'node:path';
 
 const nextConfig: NextConfig = {
+  // Pin Turbopack's workspace root so file-watching is reliable
+  // (otherwise Next.js infers a wrong root from a stray $HOME lockfile)
+  turbopack: {
+    root: path.resolve(__dirname),
+  },
+
   // Enable standalone output for optimized Docker deployment
   // This creates a minimal server with only required dependencies
   output: 'standalone',

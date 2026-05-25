@@ -1,26 +1,21 @@
 import Hero from '@/app/components/sections/Hero';
-import EventTimeline from '@/app/components/sections/EventTimeline';
+import Schedule from '@/app/components/sections/Schedule';
 import Location from '@/app/components/sections/Location';
-import PhotoGallery from '@/app/components/sections/PhotoGallery';
+import DressCode from '@/app/components/sections/DressCode';
+import Gifts from '@/app/components/sections/Gifts';
+import Rsvp from '@/app/components/sections/Rsvp';
+import Footer from '@/app/components/sections/Footer';
 
 export default function Home() {
   return (
-    <main className="scroll-smooth">
-      <section id="hero">
-        <Hero />
-      </section>
-
-      <section id="timeline">
-        <EventTimeline />
-      </section>
-
-      <section id="location">
-        <Location />
-      </section>
-
-      <section id="gallery">
-        <PhotoGallery />
-      </section>
+    <main className="bg-cream text-olive">
+      <Hero />
+      <Schedule />
+      <Location />
+      <DressCode />
+      <Gifts />
+      <Rsvp />
+      <Footer />
     </main>
   );
 }
