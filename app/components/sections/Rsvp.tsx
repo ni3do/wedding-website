@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import { weddingConfig } from '@/app/config/wedding.config';
-import { FlowerDivider } from '@/app/components/ui/Floral';
+import { FlowerDivider, CornerSprig } from '@/app/components/ui/Floral';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -56,7 +56,16 @@ export default function Rsvp() {
   }
 
   return (
-    <section id="rsvp" className="paper px-6 py-20 sm:py-28">
+    <section id="rsvp" className="paper relative overflow-hidden px-6 py-20 sm:py-28">
+      <CornerSprig
+        variant="rose"
+        className="pointer-events-none absolute top-2 left-2 h-24 w-24 opacity-60 sm:h-32 sm:w-32"
+      />
+      <CornerSprig
+        mirrored
+        variant="cornflower"
+        className="pointer-events-none absolute right-2 bottom-2 h-24 w-24 opacity-60 sm:h-32 sm:w-32"
+      />
       <div className="mx-auto max-w-md">
         <div className="text-center">
           <p className="font-script text-olive-soft text-2xl sm:text-3xl">Eure Antwort</p>

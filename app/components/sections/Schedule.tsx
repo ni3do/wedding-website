@@ -1,11 +1,20 @@
 import { weddingConfig } from '@/app/config/wedding.config';
-import { FlowerDivider } from '@/app/components/ui/Floral';
+import { FlowerDivider, CornerSprig } from '@/app/components/ui/Floral';
 
 export default function Schedule() {
   const { timeline, timelineNote, wedding } = weddingConfig;
 
   return (
-    <section id="schedule" className="paper px-6 py-20 sm:py-28">
+    <section id="schedule" className="paper relative overflow-hidden px-6 py-20 sm:py-28">
+      <CornerSprig
+        variant="cornflower"
+        className="pointer-events-none absolute top-2 left-2 h-24 w-24 opacity-60 sm:h-32 sm:w-32"
+      />
+      <CornerSprig
+        mirrored
+        variant="lavender"
+        className="pointer-events-none absolute right-2 bottom-2 h-24 w-24 opacity-60 sm:h-32 sm:w-32"
+      />
       <div className="mx-auto max-w-md">
         <div className="text-center">
           <p className="font-script text-olive-soft text-2xl sm:text-3xl">Der Tag</p>

@@ -1,11 +1,23 @@
 import { weddingConfig } from '@/app/config/wedding.config';
-import { FlowerDivider } from '@/app/components/ui/Floral';
+import { FlowerDivider, CornerSprig } from '@/app/components/ui/Floral';
 
 export default function Location() {
   const { venue } = weddingConfig;
 
   return (
-    <section id="location" className="bg-cream-warm/60 px-6 py-20 sm:py-28">
+    <section
+      id="location"
+      className="bg-cream-warm/60 relative overflow-hidden px-6 py-20 sm:py-28"
+    >
+      <CornerSprig
+        variant="peach"
+        className="pointer-events-none absolute top-2 right-2 h-24 w-24 opacity-60 sm:h-32 sm:w-32"
+      />
+      <CornerSprig
+        mirrored
+        variant="rose"
+        className="pointer-events-none absolute bottom-2 left-2 h-24 w-24 opacity-60 sm:h-32 sm:w-32"
+      />
       <div className="mx-auto max-w-md">
         <div className="text-center">
           <p className="font-script text-olive-soft text-2xl sm:text-3xl">Der Ort</p>

@@ -29,6 +29,91 @@
   --foreground: var(--olive);
 }
 
+/* Akatsuki theme — ink bleeds through paper. Same token names, dark palette.
+   Using `html[data-theme=...]` (not `:root[...]`) because Tailwind v4's
+   Lightning CSS preprocessor was eliding `:root` + attribute selectors. */
+html[data-theme='akatsuki'] {
+  --cream: #0d0d0d;
+  --cream-soft: #1a1a1a;
+  --cream-warm: #161616;
+  --olive: #e9dcc1;
+  --olive-soft: #b8a98a;
+  --olive-muted: #8a7e64;
+
+  --rose: #b3151f;
+  --rose-deep: #7a0d18;
+  --cornflower: #5d4ca8;
+  --lavender: #7b0d18;
+  --peach: #c41e2a;
+  --sage: #5a5a5a;
+
+  --line: #3a2a2a;
+  --ink: #e9dcc1;
+
+  --background: #0d0d0d;
+  --foreground: #e9dcc1;
+}
+
+/* Explicit body override as a belt-and-suspenders guarantee — even if
+   Tailwind utility classes ever inline the cream value, the body itself
+   will paint dark. */
+html[data-theme='akatsuki'] body {
+  background: #0d0d0d;
+  color: #e9dcc1;
+}
+
+/* Smooth ink-bleed when toggling themes — affects every color-bearing
+   property so the swap reads as deliberate rather than glitchy. */
+html,
+body,
+section,
+footer,
+div,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+span,
+a,
+input,
+textarea,
+select,
+svg,
+path,
+circle,
+ellipse,
+rect,
+line {
+  transition:
+    background-color 600ms ease-out,
+    color 600ms ease-out,
+    fill 600ms ease-out,
+    stroke 600ms ease-out,
+    border-color 600ms ease-out;
+}
+
+/* Respect reduced motion — skip the transition entirely */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  section,
+  footer,
+  div,
+  p,
+  span,
+  svg,
+  path,
+  circle,
+  ellipse,
+  rect,
+  line {
+    transition: none !important;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -94,6 +179,18 @@ h6 {
   background-image:
     radial-gradient(circle at 20% 30%, rgba(217, 154, 161, 0.04) 0, transparent 35%),
     radial-gradient(circle at 80% 70%, rgba(111, 134, 179, 0.04) 0, transparent 35%);
+}
+
+/* The secret bee trigger — drop the harsh browser default focus ring on
+   click, keep a subtle keyboard-only outline for accessibility. Uses
+   !important because the SVG's default focus ring otherwise wins. */
+svg[aria-label='Geheimer Schalter']:focus {
+  outline: none !important;
+}
+svg[aria-label='Geheimer Schalter']:focus-visible {
+  outline: 2px solid var(--olive-soft) !important;
+  outline-offset: 3px !important;
+  border-radius: 4px;
 }
 
 /* Form inputs — soft, on-cream, olive ink */

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Cormorant_SC, Allura, Inter } from 'next/font/google';
 import './globals.css';
 import { weddingConfig } from '@/app/config/wedding.config';
+import { ThemeProvider } from '@/app/components/theme/ThemeProvider';
 
 // Wide-tracked classical serif for the HOCHZEITSFEIER / CARMEN headings
 const cormorantSC = Cormorant_SC({
@@ -71,7 +72,9 @@ export default function RootLayout({
       lang="de"
       className={`${cormorantSC.variable} ${cormorant.variable} ${allura.variable} ${inter.variable}`}
     >
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

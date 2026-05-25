@@ -1,5 +1,12 @@
 import { weddingConfig } from '@/app/config/wedding.config';
-import { LavenderSprig, BlossomBranch, MeadowBand, Butterfly } from '@/app/components/ui/Floral';
+import {
+  LavenderSprig,
+  BlossomBranch,
+  MeadowBand,
+  Butterfly,
+  PodSprig,
+} from '@/app/components/ui/Floral';
+import { SecretToggle } from '@/app/components/theme/SecretToggle';
 
 export default function Hero() {
   const { couple, wedding } = weddingConfig;
@@ -14,6 +21,13 @@ export default function Hero() {
       <LavenderSprig
         mirrored
         className="pointer-events-none absolute top-0 right-0 h-44 w-32 sm:h-56 sm:w-44"
+      />
+
+      {/* Top center seed-pod sprigs — the elongated green pods on the invitation */}
+      <PodSprig className="pointer-events-none absolute top-0 left-1/2 h-28 w-16 -translate-x-[60%] opacity-80 sm:h-36 sm:w-20" />
+      <PodSprig
+        mirrored
+        className="pointer-events-none absolute top-0 left-1/2 h-28 w-16 translate-x-[10%] opacity-80 sm:h-36 sm:w-20"
       />
 
       {/* Mid blossom branches (mirror on the right) */}
@@ -114,6 +128,10 @@ export default function Hero() {
 
       {/* Bottom meadow */}
       <MeadowBand className="pointer-events-none absolute bottom-0 left-0 h-40 w-full sm:h-52" />
+
+      {/* Secret theme trigger — hovering over the meadow on the right.
+          Small, hard to spot in the dense flowers, but clickable. */}
+      <SecretToggle className="absolute right-[18%] bottom-[22%] z-20 h-5 w-7 opacity-80 sm:right-[20%] sm:bottom-[26%] sm:h-6 sm:w-8" />
     </section>
   );
 }
